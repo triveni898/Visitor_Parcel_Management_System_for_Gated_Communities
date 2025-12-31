@@ -1,0 +1,84 @@
+<div class="container">
+  <h1>Visitor Approvals</h1>
+
+  <mat-card>
+    <mat-card-content>
+      <mat-tab-group [(selectedIndex)]="selectedTab">
+        <mat-tab label="Pending Approvals">
+          <div class="visitor-list">
+            <div *ngIf="isLoading" class="loading">
+              <mat-spinner></mat-spinner>
+            </div>
+            
+            <div *ngIf="!isLoading && pendingVisitors.length === 0" class="empty-state">
+              <mat-icon>check_circle</mat-icon>
+              <p>No pending visitor approvals</p>
+            </div>
+
+            <mat-card *ngFor="let visitor of pendingVisitors" class="visitor-card">
+              <mat-card-header>
+                <mat-card-title>{{ visitor.name }}</mat-card-title>
+                <mat-card-subtitle>Visitor for approval</mat-card-subtitle>
+              </mat-card-header>
+              <mat-card-content>
+                <div class="visitor-details">
+                  <p><strong>Purpose:</strong> {{ visitor.purpose_description }}</p>
+                  <p *ngIf="visitor.vehicle_details"><strong>Vehicle:</strong> {{ visitor.vehicle_details }}</p>
+                  <p><strong>Logged by:</strong> {{ visitor.security_guard_name }}</p>
+                  <p><strong>Date:</strong> {{ visitor.created_at | date:'medium' }}</p>
+                  <div *ngIf="visitor.media" class="visitor-photo">
+                    <img [src]="visitor.media" alt="Visitor photo">
+                  </div>
+                </div>
+              </mat-card-content>
+              <mat-card-actions>
+                <button mat-raised-button color="primary" (click)="approveVisitor(visitor)">
+                  <mat-icon>check</mat-icon>
+                  Approve
+                </button>
+                <button mat-raised-button color="warn" (click)="rejectVisitor(visitor)">
+                  <mat-icon>close</mat-icon>
+                  Reject
+                </button>
+              </mat-card-actions>
+            </mat-card>
+          </div>
+        </mat-tab>
+
+        <mat-tab label="All Visitors">
+          <div class="visitor-list">
+            <div *ngIf="isLoading" class="loading">
+              <mat-spinner></mat-spinner>
+            </div>
+
+            <div *ngIf="!isLoading && allVisitors.length === 0" class="empty-state">
+              <mat-icon>inbox</mat-icon>
+              <p>No visitors logged yet</p>
+            </div>
+
+            <mat-card *ngFor="let visitor of allVisitors" class="visitor-card">
+              <mat-card-header>
+                <mat-card-title>{{ visitor.name }}</mat-card-title>
+                <mat-card-subtitle>
+                  <mat-chip [color]="getStatusColor(visitor.status)">{{ visitor.status }}</mat-chip>
+                </mat-card-subtitle>
+              </mat-card-header>
+              <mat-card-content>
+                <div class="visitor-details">
+                  <p><strong>Purpose:</strong> {{ visitor.purpose_description }}</p>
+                  <p *ngIf="visitor.vehicle_details"><strong>Vehicle:</strong> {{ visitor.vehicle_details }}</p>
+                  <p><strong>Logged by:</strong> {{ visitor.security_guard_name }}</p>
+                  <p><strong>Date:</strong> {{ visitor.created_at | date:'medium' }}</p>
+                  <div *ngIf="visitor.media" class="visitor-photo">
+                    <img [src]="'http://localhost:3000' + visitor.media" alt="Visitor photo" onerror="this.style.display='none'">
+                  </div>
+                </div>
+              </mat-card-content>
+            </mat-card>
+          </div>
+        </mat-tab>
+      </mat-tab-group>
+    </mat-card-content>
+  </mat-card>
+</div>
+

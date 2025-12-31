@@ -1,0 +1,78 @@
+<div class="container">
+  <h1>My Parcels</h1>
+
+  <mat-card>
+    <mat-card-content>
+      <mat-tab-group [(selectedIndex)]="selectedTab">
+        <mat-tab label="Pending Acknowledgment">
+          <div class="parcel-list">
+            <div *ngIf="isLoading" class="loading">
+              <mat-spinner></mat-spinner>
+            </div>
+            
+            <div *ngIf="!isLoading && pendingParcels.length === 0" class="empty-state">
+              <mat-icon>check_circle</mat-icon>
+              <p>No pending parcels to acknowledge</p>
+            </div>
+
+            <mat-card *ngFor="let parcel of pendingParcels" class="parcel-card">
+              <mat-card-header>
+                <mat-card-title>{{ parcel.name }}</mat-card-title>
+                <mat-card-subtitle>Parcel received</mat-card-subtitle>
+              </mat-card-header>
+              <mat-card-content>
+                <div class="parcel-details">
+                  <p><strong>Description:</strong> {{ parcel.purpose_description }}</p>
+                  <p><strong>Logged by:</strong> {{ parcel.security_guard_name }}</p>
+                  <p><strong>Date:</strong> {{ parcel.created_at | date:'medium' }}</p>
+                  <div *ngIf="parcel.media" class="parcel-photo">
+                    <img [src]="'http://localhost:3000' + parcel.media" alt="Parcel photo" onerror="this.style.display='none'">
+                  </div>
+                </div>
+              </mat-card-content>
+              <mat-card-actions>
+                <button mat-raised-button color="primary" (click)="acknowledgeParcel(parcel)">
+                  <mat-icon>check</mat-icon>
+                  Acknowledge
+                </button>
+              </mat-card-actions>
+            </mat-card>
+          </div>
+        </mat-tab>
+
+        <mat-tab label="All Parcels">
+          <div class="parcel-list">
+            <div *ngIf="isLoading" class="loading">
+              <mat-spinner></mat-spinner>
+            </div>
+
+            <div *ngIf="!isLoading && allParcels.length === 0" class="empty-state">
+              <mat-icon>inbox</mat-icon>
+              <p>No parcels received yet</p>
+            </div>
+
+            <mat-card *ngFor="let parcel of allParcels" class="parcel-card">
+              <mat-card-header>
+                <mat-card-title>{{ parcel.name }}</mat-card-title>
+                <mat-card-subtitle>
+                  <mat-chip [color]="getStatusColor(parcel.status)">{{ parcel.status }}</mat-chip>
+                </mat-card-subtitle>
+              </mat-card-header>
+              <mat-card-content>
+                <div class="parcel-details">
+                  <p><strong>Description:</strong> {{ parcel.purpose_description }}</p>
+                  <p><strong>Logged by:</strong> {{ parcel.security_guard_name }}</p>
+                  <p><strong>Date:</strong> {{ parcel.created_at | date:'medium' }}</p>
+                  <div *ngIf="parcel.media" class="parcel-photo">
+                    <img [src]="'http://localhost:3000' + parcel.media" alt="Parcel photo" onerror="this.style.display='none'">
+                  </div>
+                </div>
+              </mat-card-content>
+            </mat-card>
+          </div>
+        </mat-tab>
+      </mat-tab-group>
+    </mat-card-content>
+  </mat-card>
+</div>
+

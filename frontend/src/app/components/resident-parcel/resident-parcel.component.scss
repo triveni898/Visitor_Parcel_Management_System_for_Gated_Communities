@@ -1,0 +1,79 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+h1 {
+  margin-bottom: 24px;
+  font-size: 2rem;
+  font-weight: 500;
+  
+  @media (max-width: 600px) {
+    font-size: 1.5rem;
+  }
+}
+
+.parcel-list {
+  padding: 16px 0;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 48px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 48px;
+  color: rgba(0, 0, 0, 0.54);
+  
+  mat-icon {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 16px;
+  }
+}
+
+.parcel-card {
+  margin-bottom: 16px;
+  
+  @media (max-width: 600px) {
+    margin-bottom: 12px;
+  }
+}
+
+.parcel-details {
+  p {
+    margin: 8px 0;
+  }
+}
+
+.parcel-photo {
+  margin-top: 16px;
+  
+  img {
+    max-width: 200px;
+    max-height: 200px;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+}
+
+mat-card-actions {
+  display: flex;
+  gap: 8px;
+  
+  button {
+    flex: 1;
+    
+    @media (max-width: 600px) {
+      font-size: 0.875rem;
+    }
+  }
+}
+
+
+

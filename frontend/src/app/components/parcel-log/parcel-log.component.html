@@ -1,0 +1,114 @@
+<div class="container">
+  <h1>Log Parcel</h1>
+
+  <mat-card class="form-card">
+    <mat-card-header>
+      <mat-card-title>New Parcel Entry</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="parcelForm" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Resident</mat-label>
+          <mat-select formControlName="resident_id" required>
+            <mat-option *ngFor="let resident of residents" [value]="resident.id">
+              {{ resident.name }} {{ resident.apartment_unit ? '(' + resident.apartment_unit + ')' : '' }}
+            </mat-option>
+          </mat-select>
+          <mat-icon matPrefix>person</mat-icon>
+          <mat-error *ngIf="parcelForm.get('resident_id')?.hasError('required')">Resident is required</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Parcel Name/Description</mat-label>
+          <input matInput formControlName="name" required>
+          <mat-icon matPrefix>inventory</mat-icon>
+          <mat-error *ngIf="parcelForm.get('name')?.hasError('required')">Name is required</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Description</mat-label>
+          <textarea matInput formControlName="description" rows="3" required></textarea>
+          <mat-icon matPrefix>description</mat-icon>
+          <mat-error *ngIf="parcelForm.get('description')?.hasError('required')">Description is required</mat-error>
+        </mat-form-field>
+
+        <div class="photo-upload">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Parcel Photo (Optional)</mat-label>
+            <input matInput readonly [value]="selectedFile ? selectedFile.name : 'No file selected'">
+            <mat-icon matPrefix>photo_camera</mat-icon>
+            <button mat-icon-button matSuffix type="button" (click)="fileInput.click()" color="primary">
+              <mat-icon>folder</mat-icon>
+            </button>
+            <input #fileInput type="file" accept="image/*" (change)="onFileSelected($event)" style="display: none;">
+          </mat-form-field>
+          <div *ngIf="previewUrl" class="photo-preview">
+            <img [src]="previewUrl" alt="Preview">
+            <button mat-icon-button type="button" (click)="removePhoto()" color="warn" matTooltip="Remove photo">
+              <mat-icon>close</mat-icon>
+            </button>
+          </div>
+        </div>
+
+        <button mat-raised-button color="primary" type="submit" class="full-width mt-16" [disabled]="isLoading || parcelForm.invalid">
+          <mat-spinner diameter="20" *ngIf="isLoading" style="display: inline-block; margin-right: 8px;"></mat-spinner>
+          Log Parcel
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="table-card mt-32">
+    <mat-card-header>
+      <mat-card-title>Recent Parcels</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="table-container">
+        <table mat-table [dataSource]="parcels" class="mat-elevation-z2">
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>Parcel Name</th>
+            <td mat-cell *matCellDef="let parcel">{{ parcel.name }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="resident_name">
+            <th mat-header-cell *matHeaderCellDef>Resident</th>
+            <td mat-cell *matCellDef="let parcel">
+              {{ parcel.resident_name }} {{ parcel.apartment_unit ? '(' + parcel.apartment_unit + ')' : '' }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="purpose_description">
+            <th mat-header-cell *matHeaderCellDef>Description</th>
+            <td mat-cell *matCellDef="let parcel">{{ parcel.purpose_description }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>Status</th>
+            <td mat-cell *matCellDef="let parcel">
+              <mat-chip [color]="getStatusColor(parcel.status)">{{ parcel.status }}</mat-chip>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="created_at">
+            <th mat-header-cell *matHeaderCellDef>Date</th>
+            <td mat-cell *matCellDef="let parcel">{{ parcel.created_at | date:'short' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>Actions</th>
+            <td mat-cell *matCellDef="let parcel">
+              <button mat-icon-button color="primary" (click)="updateStatus(parcel, 'Collected')" *ngIf="parcel.status === 'Acknowledged'">
+                <mat-icon>check_circle</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+        <p *ngIf="parcels.length === 0 && !isLoading" class="text-center">No parcels logged yet</p>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+

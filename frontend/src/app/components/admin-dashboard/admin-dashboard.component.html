@@ -1,0 +1,168 @@
+<div class="container">
+  <h1>Admin Dashboard</h1>
+  
+  <div class="quick-actions">
+    <button mat-raised-button color="primary" routerLink="/admin/users">
+      <mat-icon>person_add</mat-icon>
+      Register New User
+    </button>
+  </div>
+
+  <div class="stats-grid">
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-icon primary">
+          <mat-icon>people</mat-icon>
+        </div>
+        <div class="stat-info">
+          <h2>{{ stats.totalUsers }}</h2>
+          <p>Total Users</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-icon accent">
+          <mat-icon>person</mat-icon>
+        </div>
+        <div class="stat-info">
+          <h2>{{ stats.totalVisitors }}</h2>
+          <p>Total Visitors</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-icon warn">
+          <mat-icon>inventory</mat-icon>
+        </div>
+        <div class="stat-info">
+          <h2>{{ stats.totalParcels }}</h2>
+          <p>Total Parcels</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-icon primary">
+          <mat-icon>pending</mat-icon>
+        </div>
+        <div class="stat-info">
+          <h2>{{ stats.pendingApprovals }}</h2>
+          <p>Pending Approvals</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <div class="details-grid">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Users by Role</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="role-stats">
+          <div class="role-item">
+            <span class="role-label">Residents:</span>
+            <span class="role-value">{{ getUsersByRole('Resident') }}</span>
+          </div>
+          <div class="role-item">
+            <span class="role-label">Security Guards:</span>
+            <span class="role-value">{{ getUsersByRole('Security Guard') }}</span>
+          </div>
+          <div class="role-item">
+            <span class="role-label">Admins:</span>
+            <span class="role-value">{{ getUsersByRole('Admin') }}</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Visitor Status</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="status-stats">
+          <div class="status-item">
+            <span class="status-label">New:</span>
+            <span class="status-value">{{ getStatusCount('visitor', 'New') }}</span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">Approved:</span>
+            <span class="status-value">{{ getStatusCount('visitor', 'Approved') }}</span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">Entered:</span>
+            <span class="status-value">{{ getStatusCount('visitor', 'Entered') }}</span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">Exited:</span>
+            <span class="status-value">{{ getStatusCount('visitor', 'Exited') }}</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Parcel Status</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="status-stats">
+          <div class="status-item">
+            <span class="status-label">Received:</span>
+            <span class="status-value">{{ getStatusCount('parcel', 'Received') }}</span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">Acknowledged:</span>
+            <span class="status-value">{{ getStatusCount('parcel', 'Acknowledged') }}</span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">Collected:</span>
+            <span class="status-value">{{ getStatusCount('parcel', 'Collected') }}</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <mat-card class="recent-activity">
+    <mat-card-header>
+      <mat-card-title>Recent Activity</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <mat-tab-group>
+        <mat-tab label="Recent Visitors">
+          <div class="activity-list">
+            <div *ngFor="let visitor of visitors.slice(0, 10)" class="activity-item">
+              <mat-icon>person</mat-icon>
+              <div class="activity-details">
+                <strong>{{ visitor.name }}</strong> - {{ visitor.purpose_description }}
+                <span class="activity-meta">{{ visitor.created_at | date:'short' }}</span>
+              </div>
+              <mat-chip [color]="getStatusColor(visitor.status)">{{ visitor.status }}</mat-chip>
+            </div>
+          </div>
+        </mat-tab>
+
+        <mat-tab label="Recent Parcels">
+          <div class="activity-list">
+            <div *ngFor="let parcel of parcels.slice(0, 10)" class="activity-item">
+              <mat-icon>inventory</mat-icon>
+              <div class="activity-details">
+                <strong>{{ parcel.name }}</strong> - {{ parcel.purpose_description }}
+                <span class="activity-meta">{{ parcel.created_at | date:'short' }}</span>
+              </div>
+              <mat-chip [color]="getStatusColor(parcel.status)">{{ parcel.status }}</mat-chip>
+            </div>
+          </div>
+        </mat-tab>
+      </mat-tab-group>
+    </mat-card-content>
+  </mat-card>
+</div>
+

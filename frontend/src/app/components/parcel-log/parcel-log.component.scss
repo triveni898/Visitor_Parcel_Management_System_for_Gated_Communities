@@ -1,0 +1,79 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+h1 {
+  margin-bottom: 24px;
+  font-size: 2rem;
+  font-weight: 500;
+  
+  @media (max-width: 600px) {
+    font-size: 1.5rem;
+  }
+}
+
+.form-card, .table-card {
+  margin-bottom: 24px;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.mt-16 {
+  margin-top: 16px;
+}
+
+.mt-32 {
+  margin-top: 32px;
+}
+
+.photo-upload {
+  margin: 16px 0;
+}
+
+.photo-preview {
+  position: relative;
+  display: inline-block;
+  margin-top: 16px;
+  
+  img {
+    max-width: 200px;
+    max-height: 200px;
+    border-radius: 4px;
+  }
+  
+  button {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: white;
+  }
+}
+
+.table-container {
+  overflow-x: auto;
+  
+  table {
+    width: 100%;
+    min-width: 800px;
+  }
+}
+
+.text-center {
+  text-align: center;
+  padding: 24px;
+}
+
+@media (max-width: 960px) {
+  .table-container {
+    table {
+      font-size: 0.875rem;
+    }
+  }
+}
+
+
+

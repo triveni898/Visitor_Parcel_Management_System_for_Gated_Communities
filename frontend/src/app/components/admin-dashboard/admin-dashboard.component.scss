@@ -1,0 +1,157 @@
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+h1 {
+  margin-bottom: 24px;
+  font-size: 2rem;
+  font-weight: 500;
+  
+  @media (max-width: 600px) {
+    font-size: 1.5rem;
+  }
+}
+
+.quick-actions {
+  margin-bottom: 24px;
+  
+  button {
+    margin-right: 16px;
+    margin-bottom: 8px;
+  }
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+  
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stat-card {
+  mat-card-content {
+    display: flex;
+    align-items: center;
+    padding: 24px;
+  }
+}
+
+.stat-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16px;
+  
+  mat-icon {
+    font-size: 32px;
+    width: 32px;
+    height: 32px;
+    color: white;
+  }
+  
+  &.primary {
+    background-color: #3f51b5;
+  }
+  
+  &.accent {
+    background-color: #ff4081;
+  }
+  
+  &.warn {
+    background-color: #f44336;
+  }
+}
+
+.stat-info {
+  h2 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 500;
+  }
+  
+  p {
+    margin: 4px 0 0 0;
+    color: rgba(0, 0, 0, 0.54);
+  }
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+  
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.role-stats, .status-stats {
+  padding: 16px 0;
+}
+
+.role-item, .status-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.role-label, .status-label {
+  font-weight: 500;
+}
+
+.role-value, .status-value {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: #3f51b5;
+}
+
+.recent-activity {
+  margin-bottom: 24px;
+}
+
+.activity-list {
+  padding: 16px 0;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.activity-item {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  
+  &:last-child {
+    border-bottom: none;
+  }
+  
+  mat-icon {
+    margin-right: 16px;
+    color: rgba(0, 0, 0, 0.54);
+  }
+}
+
+.activity-details {
+  flex: 1;
+  
+  .activity-meta {
+    display: block;
+    font-size: 0.875rem;
+    color: rgba(0, 0, 0, 0.54);
+    margin-top: 4px;
+  }
+}

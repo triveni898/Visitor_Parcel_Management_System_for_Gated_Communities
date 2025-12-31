@@ -1,0 +1,46 @@
+<mat-toolbar color="primary" class="toolbar">
+  <span class="toolbar-title">Visitor & Parcel Management</span>
+  <span class="spacer"></span>
+  <ng-container *ngIf="isAuthenticated">
+    <span class="user-info">{{ userName }} ({{ userRole }})</span>
+    <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Menu">
+      <mat-icon>menu</mat-icon>
+    </button>
+    <mat-menu #menu="matMenu">
+      <button mat-menu-item *ngIf="userRole === 'Resident'" routerLink="/visitor/approval">
+        <mat-icon>person</mat-icon>
+        <span>Visitor Approvals</span>
+      </button>
+      <button mat-menu-item *ngIf="userRole === 'Resident'" routerLink="/parcel/tracking">
+        <mat-icon>inventory</mat-icon>
+        <span>My Parcels</span>
+      </button>
+      <button mat-menu-item *ngIf="userRole === 'Security Guard'" routerLink="/visitor/log">
+        <mat-icon>person_add</mat-icon>
+        <span>Log Visitor</span>
+      </button>
+      <button mat-menu-item *ngIf="userRole === 'Security Guard'" routerLink="/parcel/log">
+        <mat-icon>add_box</mat-icon>
+        <span>Log Parcel</span>
+      </button>
+      <button mat-menu-item *ngIf="userRole === 'Admin'" routerLink="/admin/dashboard">
+        <mat-icon>dashboard</mat-icon>
+        <span>Dashboard</span>
+      </button>
+      <button mat-menu-item *ngIf="userRole === 'Admin'" routerLink="/admin/users">
+        <mat-icon>person_add</mat-icon>
+        <span>Register User</span>
+      </button>
+      <mat-divider></mat-divider>
+      <button mat-menu-item (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        <span>Logout</span>
+      </button>
+    </mat-menu>
+  </ng-container>
+</mat-toolbar>
+
+<main class="main-content">
+  <router-outlet></router-outlet>
+</main>
+
